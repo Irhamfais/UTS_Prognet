@@ -1,282 +1,343 @@
 <!DOCTYPE html>
 <html lang="id">
-<head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <title>Sertif-Kilat - Verifikasi Produk UMKM</title>
-    <link rel="stylesheet" href="css/styles.css">
-</head>
-<body>
+    <link rel="stylesheet" href="css/styles.css" />
+  </head>
+  <body>
     <!-- Navbar -->
     <nav class="navbar">
-        <div class="container">
-            <div class="nav-brand">
-                <h1>🔍 Sertif-Kilat</h1>
-            </div>
-            <button class="nav-toggle" id="navToggle">
-                <span></span>
-                <span></span>
-                <span></span>
-            </button>
-            <ul class="nav-menu" id="navMenu">
-                <li><a href="#home" class="nav-link active">Beranda</a></li>
-                <li class="nav-item-protected"><a href="#verifikasi" class="nav-link">Verifikasi</a></li>
-                <li><a href="#tentang" class="nav-link">Tentang</a></li>
-                <li><a href="#kontak" class="nav-link">Kontak</a></li>
-                <li id="authNavItem">
-                    <a href="#" class="nav-link nav-auth" id="authButton">Masuk</a>
-                </li>
-            </ul>
+      <div class="container">
+        <div class="nav-brand">
+          <h1>🔍 Sertif-Kilat</h1>
         </div>
+        <button class="nav-toggle" id="navToggle">
+          <span></span>
+          <span></span>
+          <span></span>
+        </button>
+        <ul class="nav-menu" id="navMenu">
+          <li><a href="#home" class="nav-link active">Beranda</a></li>
+          <li class="nav-item-protected">
+            <a href="#verifikasi" class="nav-link">Verifikasi</a>
+          </li>
+          <li><a href="#tentang" class="nav-link">Tentang</a></li>
+          <li><a href="#kontak" class="nav-link">Kontak</a></li>
+          <li id="authNavItem">
+            <a href="#" class="nav-link nav-auth" id="authButton">Masuk</a>
+          </li>
+        </ul>
+      </div>
     </nav>
 
     <!-- Login Modal -->
     <div id="loginModal" class="modal">
-        <div class="modal-content">
-            <span class="close-modal" id="closeModal">&times;</span>
-            <div class="modal-header">
-                <h2 id="modalTitle">Masuk ke Sertif-Kilat</h2>
-                <p id="modalSubtitle">Silakan masuk untuk mengakses fitur verifikasi</p>
-            </div>
-            
-            <!-- Login Form -->
-            <form id="loginForm" class="auth-form">
-                <div class="form-group">
-                    <label for="loginEmail">Email</label>
-                    <input type="email" id="loginEmail" placeholder="nama@email.com" required>
-                </div>
-                <div class="form-group">
-                    <label for="loginPassword">Password</label>
-                    <input type="password" id="loginPassword" placeholder="Masukkan password" required>
-                </div>
-                <button type="submit" class="btn btn-primary">Masuk</button>
-                <p class="auth-switch">
-                    Belum punya akun? <a href="#" id="showRegister">Daftar sekarang</a>
-                </p>
-            </form>
-
-            <!-- Register Form -->
-            <form id="registerForm" class="auth-form" style="display: none;">
-                <div class="form-group">
-                    <label for="registerName">Nama Lengkap</label>
-                    <input type="text" id="registerName" placeholder="Nama lengkap Anda" required>
-                </div>
-                <div class="form-group">
-                    <label for="registerEmail">Email</label>
-                    <input type="email" id="registerEmail" placeholder="nama@email.com" required>
-                </div>
-                <div class="form-group">
-                    <label for="registerPassword">Password</label>
-                    <input type="password" id="registerPassword" placeholder="Minimal 6 karakter" required>
-                </div>
-                <div class="form-group">
-                    <label for="registerConfirmPassword">Konfirmasi Password</label>
-                    <input type="password" id="registerConfirmPassword" placeholder="Ulangi password" required>
-                </div>
-                <button type="submit" class="btn btn-primary">Daftar</button>
-                <p class="auth-switch">
-                    Sudah punya akun? <a href="#" id="showLogin">Masuk di sini</a>
-                </p>
-            </form>
+      <div class="modal-content">
+        <span class="close-modal" id="closeModal">&times;</span>
+        <div class="modal-header">
+          <h2 id="modalTitle">Masuk ke Sertif-Kilat</h2>
+          <p id="modalSubtitle">
+            Silakan masuk untuk mengakses fitur verifikasi
+          </p>
         </div>
+
+        <!-- Login Form -->
+        <form id="loginForm" class="auth-form">
+          <div class="form-group">
+            <label for="loginEmail">Email</label>
+            <input
+              type="email"
+              id="loginEmail"
+              placeholder="nama@email.com"
+              required
+            />
+          </div>
+          <div class="form-group">
+            <label for="loginPassword">Password</label>
+            <input
+              type="password"
+              id="loginPassword"
+              placeholder="Masukkan password"
+              required
+            />
+          </div>
+          <button type="submit" class="btn btn-primary">Masuk</button>
+          <p class="auth-switch">
+            Belum punya akun? <a href="#" id="showRegister">Daftar sekarang</a>
+          </p>
+        </form>
+
+        <!-- Register Form -->
+        <form id="registerForm" class="auth-form" style="display: none">
+          <div class="form-group">
+            <label for="registerName">Nama Lengkap</label>
+            <input
+              type="text"
+              id="registerName"
+              placeholder="Nama lengkap Anda"
+              required
+            />
+          </div>
+          <div class="form-group">
+            <label for="registerEmail">Email</label>
+            <input
+              type="email"
+              id="registerEmail"
+              placeholder="nama@email.com"
+              required
+            />
+          </div>
+          <div class="form-group">
+            <label for="registerPassword">Password</label>
+            <input
+              type="password"
+              id="registerPassword"
+              placeholder="Minimal 6 karakter"
+              required
+            />
+          </div>
+          <div class="form-group">
+            <label for="registerConfirmPassword">Konfirmasi Password</label>
+            <input
+              type="password"
+              id="registerConfirmPassword"
+              placeholder="Ulangi password"
+              required
+            />
+          </div>
+          <button type="submit" class="btn btn-primary">Daftar</button>
+          <p class="auth-switch">
+            Sudah punya akun? <a href="#" id="showLogin">Masuk di sini</a>
+          </p>
+        </form>
+      </div>
     </div>
 
     <!-- Hero Section -->
     <section id="home" class="hero">
-        <div class="container">
-            <div class="hero-content">
-                <h2 class="hero-title">Verifikasi Produk UMKM dalam Hitungan Detik</h2>
-                <p class="hero-subtitle">Pastikan keaslian dan sertifikasi produk lokal favorit Anda dengan cepat dan mudah</p>
-                <div class="hero-features">
-                    <div class="feature-item">
-                        <div class="feature-icon">✓</div>
-                        <p>Verifikasi Halal</p>
-                    </div>
-                    <div class="feature-item">
-                        <div class="feature-icon">✓</div>
-                        <p>Cek BPOM</p>
-                    </div>
-                    <div class="feature-item">
-                        <div class="feature-icon">✓</div>
-                        <p>Transparansi Kualitas</p>
-                    </div>
-                </div>
-                <div class="hero-cta">
-                    <button class="btn btn-hero" id="heroCTA">Mulai Verifikasi Sekarang</button>
-                </div>
+      <div class="container">
+        <div class="hero-content">
+          <h2 class="hero-title">
+            Verifikasi Produk UMKM dalam Hitungan Detik
+          </h2>
+          <p class="hero-subtitle">
+            Pastikan keaslian dan sertifikasi produk lokal favorit Anda dengan
+            cepat dan mudah
+          </p>
+          <div class="hero-features">
+            <div class="feature-item">
+              <div class="feature-icon">✓</div>
+              <p>Verifikasi Halal</p>
             </div>
+            <div class="feature-item">
+              <div class="feature-icon">✓</div>
+              <p>Cek BPOM</p>
+            </div>
+            <div class="feature-item">
+              <div class="feature-icon">✓</div>
+              <p>Transparansi Kualitas</p>
+            </div>
+          </div>
+          <div class="hero-cta">
+            <button class="btn btn-hero" id="heroCTA">
+              Mulai Verifikasi Sekarang
+            </button>
+          </div>
         </div>
+      </div>
     </section>
 
     <!-- Verification Section (Protected) -->
     <section id="verifikasi" class="verification-section protected-section">
-        <div class="container">
-            <!-- Login Required Overlay -->
-            <div class="login-required-overlay" id="loginOverlay">
-                <div class="login-required-content">
-                    <div class="lock-icon">🔒</div>
-                    <h3>Fitur Terbatas</h3>
-                    <p>Silakan masuk atau daftar untuk mengakses fitur verifikasi produk</p>
-                    <button class="btn btn-primary" id="overlayLoginBtn">Masuk / Daftar</button>
-                </div>
-            </div>
-
-            <!-- Verification Content -->
-            <div class="verification-content">
-                <h2 class="section-title">Verifikasi Produk Anda</h2>
-                <p class="section-subtitle">Masukkan nomor registrasi produk untuk melihat status sertifikasi</p>
-                
-                <!-- User Welcome -->
-                <div class="user-welcome" id="userWelcome" style="display: none;">
-                    <p>Selamat datang, <strong id="userName"></strong>! 👋</p>
-                </div>
-
-                <!-- Formulir Interaktif -->
-                <div class="verification-form">
-                    <form id="verificationForm">
-                        <div class="form-group">
-                            <label for="productCode">Nomor Registrasi Produk</label>
-                            <input 
-                                type="text" 
-                                id="productCode" 
-                                placeholder="Contoh: BPOM-12345 atau HALAL-67890"
-                                required
-                            >
-                        </div>
-                        <button type="submit" class="btn btn-primary">
-                            <span>Verifikasi Sekarang</span>
-                        </button>
-                    </form>
-                </div>
-
-                <!-- Result Container -->
-                <div id="resultContainer" class="result-container" style="display: none;">
-                    <div class="result-card">
-                        <div class="result-header">
-                            <div id="statusBadge" class="status-badge"></div>
-                            <h3 id="productName">Nama Produk</h3>
-                        </div>
-                        <div class="result-body">
-                            <div class="info-row">
-                                <span class="info-label">Nomor Registrasi:</span>
-                                <span id="regNumber" class="info-value"></span>
-                            </div>
-                            <div class="info-row">
-                                <span class="info-label">Produsen:</span>
-                                <span id="producer" class="info-value"></span>
-                            </div>
-                            <div class="info-row">
-                                <span class="info-label">Tanggal Kadaluarsa:</span>
-                                <span id="expiryDate" class="info-value"></span>
-                            </div>
-                            <div class="info-row">
-                                <span class="info-label">Sertifikasi:</span>
-                                <span id="certifications" class="info-value"></span>
-                            </div>
-                        </div>
-                        
-                        <!-- Visualisasi Data -->
-                        <div class="quality-section">
-                            <h4>Rating Kualitas & Higienitas</h4>
-                            <div class="quality-bars">
-                                <div class="quality-item">
-                                    <label>Higienitas</label>
-                                    <div class="progress-bar">
-                                        <div id="hygieneBar" class="progress-fill"></div>
-                                    </div>
-                                    <span id="hygieneScore" class="score">0%</span>
-                                </div>
-                                <div class="quality-item">
-                                    <label>Kualitas Bahan</label>
-                                    <div class="progress-bar">
-                                        <div id="qualityBar" class="progress-fill"></div>
-                                    </div>
-                                    <span id="qualityScore" class="score">0%</span>
-                                </div>
-                                <div class="quality-item">
-                                    <label>Kepercayaan Konsumen</label>
-                                    <div class="progress-bar">
-                                        <div id="trustBar" class="progress-fill"></div>
-                                    </div>
-                                    <span id="trustScore" class="score">0%</span>
-                                </div>
-                            </div>
-                        </div>
-                    </div>
-                </div>
-            </div>
+      <div class="container">
+        <!-- Login Required Overlay -->
+        <div class="login-required-overlay" id="loginOverlay">
+          <div class="login-required-content">
+            <div class="lock-icon">🔒</div>
+            <h3>Fitur Terbatas</h3>
+            <p>
+              Silakan masuk atau daftar untuk mengakses fitur verifikasi produk
+            </p>
+            <button class="btn btn-primary" id="overlayLoginBtn">
+              Masuk / Daftar
+            </button>
+          </div>
         </div>
+
+        <!-- Verification Content -->
+        <div class="verification-content">
+          <h2 class="section-title">Verifikasi Produk Anda</h2>
+          <p class="section-subtitle">
+            Masukkan nomor registrasi produk untuk melihat status sertifikasi
+          </p>
+
+          <!-- User Welcome -->
+          <div class="user-welcome" id="userWelcome" style="display: none">
+            <p>Selamat datang, <strong id="userName"></strong>! 👋</p>
+          </div>
+
+          <!-- Formulir Interaktif -->
+          <div class="verification-form">
+            <form id="verificationForm">
+              <div class="form-group">
+                <label for="productCode">Nomor Registrasi Produk</label>
+                <input
+                  type="text"
+                  id="productCode"
+                  placeholder="Contoh: BPOM-12345 atau HALAL-67890"
+                  required
+                />
+              </div>
+              <button type="submit" class="btn btn-primary">
+                <span>Verifikasi Sekarang</span>
+              </button>
+            </form>
+          </div>
+
+          <!-- Result Container -->
+          <div
+            id="resultContainer"
+            class="result-container"
+            style="display: none"
+          >
+            <div class="result-card">
+              <div class="result-header">
+                <div id="statusBadge" class="status-badge"></div>
+                <h3 id="productName">Nama Produk</h3>
+              </div>
+              <div class="result-body">
+                <div class="info-row">
+                  <span class="info-label">Nomor Registrasi:</span>
+                  <span id="regNumber" class="info-value"></span>
+                </div>
+                <div class="info-row">
+                  <span class="info-label">Produsen:</span>
+                  <span id="producer" class="info-value"></span>
+                </div>
+                <div class="info-row">
+                  <span class="info-label">Tanggal Kadaluarsa:</span>
+                  <span id="expiryDate" class="info-value"></span>
+                </div>
+                <div class="info-row">
+                  <span class="info-label">Sertifikasi:</span>
+                  <span id="certifications" class="info-value"></span>
+                </div>
+              </div>
+
+              <!-- Visualisasi Data -->
+              <div class="quality-section">
+                <h4>Rating Kualitas & Higienitas</h4>
+                <div class="quality-bars">
+                  <div class="quality-item">
+                    <label>Higienitas</label>
+                    <div class="progress-bar">
+                      <div id="hygieneBar" class="progress-fill"></div>
+                    </div>
+                    <span id="hygieneScore" class="score">0%</span>
+                  </div>
+                  <div class="quality-item">
+                    <label>Kualitas Bahan</label>
+                    <div class="progress-bar">
+                      <div id="qualityBar" class="progress-fill"></div>
+                    </div>
+                    <span id="qualityScore" class="score">0%</span>
+                  </div>
+                  <div class="quality-item">
+                    <label>Kepercayaan Konsumen</label>
+                    <div class="progress-bar">
+                      <div id="trustBar" class="progress-fill"></div>
+                    </div>
+                    <span id="trustScore" class="score">0%</span>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
     </section>
 
     <!-- About Section -->
     <section id="tentang" class="about-section">
-        <div class="container">
-            <h2 class="section-title">Tentang Sertif-Kilat</h2>
-            <div class="about-content">
-                <div class="about-text">
-                    <h3>Solusi Transparansi untuk UMKM</h3>
-                    <p>Sertif-Kilat adalah platform verifikasi produk yang membantu konsumen memverifikasi keaslian dan status sertifikasi produk UMKM lokal secara cepat dan mudah.</p>
-                    <p>Kami berkomitmen untuk meningkatkan kredibilitas UMKM dan memberikan kepercayaan kepada konsumen melalui transparansi informasi produk.</p>
-                    <div class="about-cta">
-                        <button class="btn btn-primary" id="aboutCTA">Bergabung Sekarang</button>
-                    </div>
-                </div>
-                <div class="about-stats">
-                    <div class="stat-card">
-                        <h4>1000+</h4>
-                        <p>Produk Terverifikasi</p>
-                    </div>
-                    <div class="stat-card">
-                        <h4>500+</h4>
-                        <p>UMKM Terdaftar</p>
-                    </div>
-                    <div class="stat-card">
-                        <h4>99.9%</h4>
-                        <p>Akurasi Data</p>
-                    </div>
-                </div>
+      <div class="container">
+        <h2 class="section-title">Tentang Sertif-Kilat</h2>
+        <div class="about-content">
+          <div class="about-text">
+            <h3>Solusi Transparansi untuk UMKM</h3>
+            <p>
+              Sertif-Kilat adalah platform verifikasi produk yang membantu
+              konsumen memverifikasi keaslian dan status sertifikasi produk UMKM
+              lokal secara cepat dan mudah.
+            </p>
+            <p>
+              Kami berkomitmen untuk meningkatkan kredibilitas UMKM dan
+              memberikan kepercayaan kepada konsumen melalui transparansi
+              informasi produk.
+            </p>
+            <div class="about-cta">
+              <button class="btn btn-primary" id="aboutCTA">
+                Bergabung Sekarang
+              </button>
             </div>
+          </div>
+          <div class="about-stats">
+            <div class="stat-card">
+              <h4>1000+</h4>
+              <p>Produk Terverifikasi</p>
+            </div>
+            <div class="stat-card">
+              <h4>500+</h4>
+              <p>UMKM Terdaftar</p>
+            </div>
+            <div class="stat-card">
+              <h4>99.9%</h4>
+              <p>Akurasi Data</p>
+            </div>
+          </div>
         </div>
+      </div>
     </section>
 
     <!-- Contact Section -->
     <section id="kontak" class="contact-section">
-        <div class="container">
-            <h2 class="section-title">Hubungi Kami</h2>
-            <div class="contact-content">
-                <div class="contact-info">
-                    <h3>Informasi Kontak</h3>
-                    <p>📧 Email: info@sertifkilat.id</p>
-                    <p>📱 Telepon: (021) 1234-5678</p>
-                    <p>📍 Alamat: Bali, Indonesia</p>
-                </div>
-                <div class="contact-form">
-                    <form id="contactForm">
-                        <div class="form-group">
-                            <input type="text" placeholder="Nama Anda" required>
-                        </div>
-                        <div class="form-group">
-                            <input type="email" placeholder="Email Anda" required>
-                        </div>
-                        <div class="form-group">
-                            <textarea placeholder="Pesan Anda" rows="4" required></textarea>
-                        </div>
-                        <button type="submit" class="btn btn-primary">Kirim Pesan</button>
-                    </form>
-                </div>
-            </div>
+      <div class="container">
+        <h2 class="section-title">Hubungi Kami</h2>
+        <div class="contact-content">
+          <div class="contact-info">
+            <h3>Informasi Kontak</h3>
+            <p>📧 Email: info@sertifkilat.id</p>
+            <p>📱 Telepon: (021) 1234-5678</p>
+            <p>📍 Alamat: Bali, Indonesia</p>
+          </div>
+          <div class="contact-form">
+            <form id="contactForm">
+              <div class="form-group">
+                <input type="text" placeholder="Nama Anda" required />
+              </div>
+              <div class="form-group">
+                <input type="email" placeholder="Email Anda" required />
+              </div>
+              <div class="form-group">
+                <textarea placeholder="Pesan Anda" rows="4" required></textarea>
+              </div>
+              <button type="submit" class="btn btn-primary">Kirim Pesan</button>
+            </form>
+          </div>
         </div>
+      </div>
     </section>
 
     <!-- Footer -->
     <footer class="footer">
-        <div class="container">
-            <p>&copy; 2025 Sertif-Kilat. All rights reserved.</p>
-        </div>
+      <div class="container">
+        <p>&copy; 2025 Sertif-Kilat. All rights reserved.</p>
+      </div>
     </footer>
 
     <script src="js/data.js"></script>
     <script src="js/utils.js"></script>
     <script src="js/main.js"></script>
-</body>
+  </body>
 </html>
